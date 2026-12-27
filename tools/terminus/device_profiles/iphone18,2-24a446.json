@@ -3,7 +3,7 @@
   "status": "candidate",
   "machine": "iPhone14,7",
   "build": "24A435",
-  "os_version": "27.0",
+  "os_version": "27.0.0",
   "kernel_version": "Darwin Kernel Version 27.0.0: Thu Aug 13 21:41:35 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8150",
   "kernel_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
   "ane_interface": "com.apple.driver.AppleH16ANEInterface",
