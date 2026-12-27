@@ -1,17 +1,28 @@
 workflows:
   ios-build:
-    name: iOS Build Workflow
-    max_build_duration: 120
+    name: iOS build
+    max_build_duration: 60
     instance_type: mac_mini_m2
-    steps:
-      - checkout
-      - setup_xcode
-      - run_script:
-          name: "Install dependencies"
-          script: "bundle install"
-      - run_script:
-          name: "Build app"
-          script: "bundle exec pod install && xcodebuild -workspace MyProject.xcworkspace -scheme MyProject -destination 'platform=iOS Simulator,name=iPhone 15' build"
-      - artifacts:
-          - type: xcodebuild
-            name: "iOS Build Artifacts"
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned .app
+        script: |
+          xcodebuild build \
+            -project "YourApp.xcodeproj" \
+            -scheme "YourScheme" \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build_output \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Package into unsigned .ipa
+        script: |
+          mkdir -p Payload
+          APP_PATH=$(find build_output/Build/Products/Release-iphoneos -name "*.app" -maxdepth 1 | head -n 1)
+          ditto "$APP_PATH" "Payload/$(basename "$APP_PATH")"
+          zip -r -X app.ipa Payload
+    artifacts:
+      - app.ipa
+
