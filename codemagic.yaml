@@ -9,8 +9,8 @@ workflows:
       - name: Build unsigned .app
         script: |
           xcodebuild build \
-            -project "cyanide.xcodeproj" \
-            -scheme "cyanide" \
+            -project "Cyanide.xcodeproj" \
+            -scheme "Cyanide" \
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath build_output \
