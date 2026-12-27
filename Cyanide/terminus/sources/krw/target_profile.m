@@ -6,9 +6,9 @@
 // the app never guesses kernel addresses on an unknown target.
 static const KRWTargetProfile kProfiles[] = {
     {
-        .identifier = "ipad16,1-24B156",
-        .machine = "iPad16,1",
-        .build = "24B156",
+        .identifier = "iphone14,7-24A435",
+        .machine = "iPhone14,7",
+        .build = "24A435",
         .capabilities = KRWCapabilityBootKCRead |
             KRWCapabilityBootKCWrite |
             KRWCapabilityUnalignedBufferIO |
@@ -20,25 +20,25 @@ static const KRWTargetProfile kProfiles[] = {
             KRWCapabilityNeighborPreserving |
             KRWCapabilityNoTargetZero |
             KRWCapabilityPersistentLifecycle,
-        .staticKernelBase = 0xfffffff00700c000ULL,
-        .imageSize = 0x45a8000ULL,
-        .traceRingBase = 0xfffffff00b56e790ULL,
-        .traceRingCounter = 0xfffffff00b586790ULL,
-        .scratchBase = 0xfffffff00b583790ULL,
-        .scratchSize = 0x3000ULL,
-        .textExecBase = 0xfffffff00a840000ULL,
-        .textExecProbeSize = 0x100000ULL,
-        .hostVMInfo64ControlBase = 0xfffffff00b39c0f0ULL,
-        .hostVMInfo64DataBase = 0xfffffff00b42a650ULL,
+        .staticKernelBase = 0xfffffff00700c000,
+        .imageSize = 0x3f20000,
+        .traceRingBase = 0xfffffff00aeebe00,
+        .traceRingCounter = 0xfffffff00af03e00,
+        .scratchBase = 0xfffffff00af00e00,
+        .scratchSize = 0x3000,
+        .textExecBase = 0xfffffff00a190000,
+        .textExecProbeSize = 0x100000,
+        .hostVMInfo64ControlBase = 0xfffffff00accc0f0,
+        .hostVMInfo64DataBase = 0xfffffff00ad5a650,
         .hostVMInfo64Size = 0x1a0,
         // host_statistics64 flavor 3/count 4 selects slot 7. Flavor 5/count
         // 12 selects slot 2 and observes slot 7's backing-pointer field.
-        .bulkReadControlBase = 0xfffffff00b39c1e0ULL,
-        .bulkReadDataBase = 0xfffffff00b42a8ecULL,
+        .bulkReadControlBase = 0xfffffff00accc1e0,
+        .bulkReadDataBase = 0xfffffff00ad5a8ec,
         .bulkReadFlavor = 3,
         .bulkReadCount = 4,
-        .bulkReadAckControlBase = 0xfffffff00b39c118ULL,
-        .bulkReadAckDataBase = 0xfffffff00b42a7f0ULL,
+        .bulkReadAckControlBase = 0xfffffff00accc118,
+        .bulkReadAckDataBase = 0xfffffff00ad5a7f0,
         .bulkReadAckFlavor = 5,
         .bulkReadAckCount = 12,
         .readPostObjectLinkOffset = 0,
