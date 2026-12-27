@@ -1,0 +1,39 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  ios-build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned .app
+        run: |
+          xcodebuild -list -project "cyanide.xcodeproj"
+          xcodebuild build \
+            -project "cyanide.xcodeproj" \
+            -scheme "Cyanide" \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build_output \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package into unsigned .ipa
+        run: |
+          mkdir -p Payload
+          APP_PATH=$(find build_output/Build/Products/Release-iphoneos -name "*.app" -maxdepth 1 | head -n 1)
+          ditto "$APP_PATH" "Payload/$(basename "$APP_PATH")"
+          zip -r -X app.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: app.ipa
